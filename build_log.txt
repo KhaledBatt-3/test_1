@@ -1,0 +1,34 @@
+Running Gradle task 'assembleDebug'...                          
+lib/features/daily/widgets/daily_timeline.dart:16:28: Error: The getter 'sessions' isn't defined for the type 'DailyTimeline'.
+ - 'DailyTimeline' is from 'package:test_1/features/daily/widgets/daily_timeline.dart' ('lib/features/daily/widgets/daily_timeline.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'sessions'.
+    final todaysSessions = sessions.where((s) => 
+                           ^^^^^^^^
+lib/features/daily/widgets/daily_timeline.dart:31:13: Error: The getter 'l10n' isn't defined for the type 'DailyTimeline'.
+ - 'DailyTimeline' is from 'package:test_1/features/daily/widgets/daily_timeline.dart' ('lib/features/daily/widgets/daily_timeline.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'l10n'.
+            l10n.todaysTimeline,
+            ^^^^
+lib/features/daily/widgets/daily_timeline.dart:39:40: Error: The getter 'l10n' isn't defined for the type 'DailyTimeline'.
+ - 'DailyTimeline' is from 'package:test_1/features/daily/widgets/daily_timeline.dart' ('lib/features/daily/widgets/daily_timeline.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'l10n'.
+             _buildEmptyState(context, l10n)
+                                       ^^^^
+Target kernel_snapshot_program failed: Exception
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileFlutterBuildDebug'.
+> Process 'command '/Users/khaledbatt/development/flutter/bin/flutter'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 13s
+Running Gradle task 'assembleDebug'...                             13.4s
+Gradle task assembleDebug failed with exit code 1
