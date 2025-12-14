@@ -42,7 +42,6 @@ class _LogMomentPageState extends ConsumerState<LogMomentPage> {
     ref.read(pointsProvider.notifier).addPoints(30);
 
     Navigator.of(context).pop();
-    Navigator.of(context).pop();
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("${AppLocalizations.of(context)!.logMomentSnack} +30 ${AppLocalizations.of(context)!.points}")));
   }
 

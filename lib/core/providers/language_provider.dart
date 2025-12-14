@@ -15,7 +15,7 @@ class LanguageNotifier extends Notifier<Locale> {
     if (savedLang != null) {
       return Locale(savedLang);
     }
-    return const Locale('en');
+    return const Locale('ar');
   }
 
   Future<void> setLanguage(Locale locale) async {

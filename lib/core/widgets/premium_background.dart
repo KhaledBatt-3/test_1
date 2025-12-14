@@ -13,13 +13,23 @@ class _PremiumBackgroundState extends State<PremiumBackground> with SingleTicker
   late AnimationController _controller;
 
   // Shapes configuration
-  // Shapes configuration
-  final List<OrbConfig> _orbs = [
-    OrbConfig(color: const Color(0xFFF3F4F6), radius: 150, align: const Alignment(-0.8, -0.8)), 
-    OrbConfig(color: const Color(0xFFF9FAFB), radius: 200, align: const Alignment(0.8, -0.4)),  
-    OrbConfig(color: const Color(0xFFE5E7EB), radius: 180, align: const Alignment(-0.5, 0.5)),  
-    OrbConfig(color: const Color(0xFFF3F4F6), radius: 160, align: const Alignment(0.9, 0.9)),   
-  ];
+  List<OrbConfig> get _orbs {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    if (isDark) {
+      return [
+        OrbConfig(color: const Color(0xFF1E1E2C), radius: 150, align: const Alignment(-0.9, -0.9)), // Dark Surface
+        OrbConfig(color: const Color(0xFF2C2C3E), radius: 180, align: const Alignment(1.1, -0.6)), // Slightly lighter
+        OrbConfig(color: const Color(0xFF121212), radius: 180, align: const Alignment(-0.8, 0.4)),  // Black
+        OrbConfig(color: const Color(0xFF222233), radius: 160, align: const Alignment(1.0, 1.0)),   
+      ];
+    }
+    return [
+      OrbConfig(color: const Color(0xFFFDFDFD), radius: 150, align: const Alignment(-0.9, -0.9)), // Almost pure white
+      OrbConfig(color: const Color(0xFFF8F8F8), radius: 180, align: const Alignment(1.1, -0.6)), 
+      OrbConfig(color: const Color(0xFFF5F5F5), radius: 180, align: const Alignment(-0.8, 0.4)),  // Neutral Gray
+      OrbConfig(color: const Color(0xFFFAFAFA), radius: 160, align: const Alignment(1.0, 1.0)),   
+    ];
+  }
 
   @override
   void initState() {
@@ -38,10 +48,12 @@ class _PremiumBackgroundState extends State<PremiumBackground> with SingleTicker
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Stack(
       children: [
-        // Base White Background
-        Container(color: Colors.white),
+        // Base Background
+        Container(color: isDark ? const Color(0xFF121212) : Colors.white),
 
         // Moving Orbs
         ..._orbs.asMap().entries.map((entry) {
@@ -70,12 +82,12 @@ class _PremiumBackgroundState extends State<PremiumBackground> with SingleTicker
                   height: orb.radius * 2,
                     decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: orb.color.withValues(alpha: 0.8), // increased opacity for definition
+                    color: orb.color.withValues(alpha: 0.2), // Very subtle opacity
                     boxShadow: [
                       BoxShadow(
                         color: orb.color,
-                        blurRadius: 40, // Reduced from 100 for more definition
-                        spreadRadius: 20, // Reduced from 50
+                        blurRadius: 60, // Softer blur
+                        spreadRadius: 20,
                       ),
                     ],
                   ),
@@ -85,8 +97,8 @@ class _PremiumBackgroundState extends State<PremiumBackground> with SingleTicker
           );
         }),
 
-        // Overlay with slight white transparency to blend it further if needed
-        Container(color: Colors.white.withValues(alpha: 0.3)),
+        // Overlay with slight transparency to blend it further if needed
+        Container(color: (isDark ? Colors.black : Colors.white).withValues(alpha: 0.05)),
 
         // Content
         widget.child,

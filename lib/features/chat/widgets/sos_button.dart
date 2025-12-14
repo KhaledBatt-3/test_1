@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/bouncing_button.dart';
 
 class SOSButton extends StatelessWidget {
   final VoidCallback onTap;
@@ -10,11 +11,9 @@ class SOSButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        HapticFeedback.mediumImpact();
-        onTap();
-      },
+    return BouncingButton(
+      onTap: onTap,
+      scaleFactor: 0.90, // Slightly more squeeze for SOS
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         decoration: BoxDecoration(

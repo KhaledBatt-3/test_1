@@ -5,8 +5,6 @@ import '../../../../core/theme/app_colors.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/providers/session_provider.dart';
-import '../../../../core/providers/insights_provider.dart';
-import '../../../../core/models/discovery_insight.dart';
 import '../../../core/utils/confetti_helper.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -22,7 +20,12 @@ class WorstCaseFlowPage extends ConsumerStatefulWidget {
 
 class _WorstCaseFlowPageState extends ConsumerState<WorstCaseFlowPage> {
   int _currentStep = 1;
-  final int _totalSteps = 6;
+  final int _totalSteps = 9; // Increased from 6
+
+  // New Standard Steps
+  String _headCheck = "";
+  String _bestCase = "";
+  String _alternativeExplanations = "";
 
   // Discovery step fields
   String _bodyLocation = "";
@@ -46,10 +49,14 @@ class _WorstCaseFlowPageState extends ConsumerState<WorstCaseFlowPage> {
   final TextEditingController _realController = TextEditingController();
   final TextEditingController _todayController = TextEditingController();
 
+  final TextEditingController _headCheckController = TextEditingController();
+  final TextEditingController _bestController = TextEditingController();
+  final TextEditingController _alternativeController = TextEditingController();
+
   void _nextStep() {
     if (_currentStep < _totalSteps) {
-      if (_currentStep == 4) {
-        // Prepare step 5
+      if (_currentStep == 7) { 
+        // Prepare step 8
       }
       setState(() => _currentStep++);
     } else {
@@ -64,17 +71,7 @@ class _WorstCaseFlowPageState extends ConsumerState<WorstCaseFlowPage> {
   }
 
   void _finishFlow() {
-    // Save discovery insight
-    final insight = DiscoveryInsight(
-      id: DateTime.now().toString(),
-      flowType: 'worst_case',
-      timestamp: DateTime.now(),
-      bodyLocation: _bodyLocation,
-      emotion: _emotionLabel,
-      sentenceCompletion: _sentenceCompletion,
-      binaryChoice: _binaryChoice,
-    );
-    ref.read(insightsProvider.notifier).addInsight(insight);
+    // Log session
 
     final entry = SessionEntry(
         timestamp: DateTime.now(),
@@ -96,6 +93,9 @@ class _WorstCaseFlowPageState extends ConsumerState<WorstCaseFlowPage> {
         suggestedAction: _todayStep,
     );
     ref.read(sessionProvider.notifier).addEntry(entry);
+    entry.inputs["headCheck"] = _headCheck;
+    entry.inputs["bestCase"] = _bestCase;
+    entry.inputs["alternativeExplanations"] = _alternativeExplanations;
     ref.read(pointsProvider.notifier).addPoints(50);
     
     ConfettiHelper.celebrate(context);
@@ -142,11 +142,14 @@ class _WorstCaseFlowPageState extends ConsumerState<WorstCaseFlowPage> {
 
   String _getTitle(AppLocalizations l10n) {
     switch (_currentStep) {
-      case 1: return l10n.worstCaseTitle1;
-      case 2: return l10n.worstCaseTitle2;
-      case 3: return l10n.worstCaseTitle3;
-      case 4: return l10n.worstCaseTitle4;
-      case 5: return l10n.worstCaseTitle5;
+      case 1: return "Pulse Check";
+      case 2: return l10n.worstCaseTitle1;
+      case 3: return l10n.worstCaseTitle2;
+      case 4: return l10n.worstCaseTitle3;
+      case 5: return "The Best Case";
+      case 6: return "Perspective Shift";
+      case 7: return l10n.worstCaseTitle4;
+      case 8: return l10n.worstCaseTitle5;
       default: return l10n.worstCaseTitle6;
     }
   }
@@ -154,6 +157,26 @@ class _WorstCaseFlowPageState extends ConsumerState<WorstCaseFlowPage> {
   Widget _buildStepContent(AppLocalizations l10n) {
     switch (_currentStep) {
       case 1:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "What's going inside your head right now? And about what?",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _headCheckController,
+              onChanged: (val) => setState(() => _headCheck = val),
+              maxLines: 4,
+              decoration: const InputDecoration(
+                hintText: "I'm thinking about...",
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        );
+      case 2:
         return SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -235,17 +258,52 @@ class _WorstCaseFlowPageState extends ConsumerState<WorstCaseFlowPage> {
             ],
           ),
         );
-      case 2:
+      case 3:
         return TextField(
             controller: _sitController, onChanged: (val) => _situation = val, maxLines: 4,
             decoration: InputDecoration(hintText: l10n.worstCaseSitHint, border: const OutlineInputBorder()),
         );
-      case 3:
+      case 4:
         return TextField(
             controller: _worstController, onChanged: (val) => _worstCase = val, maxLines: 4,
             decoration: InputDecoration(hintText: l10n.worstCaseHint, border: const OutlineInputBorder()),
         );
-      case 4:
+      case 5:
+        return Column(
+          children: [
+            const Text(
+              "Now, what is the BEST case scenario?\n(Think about it: Reality is often 50-50 between best and worst)",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            TextField(
+                controller: _bestController, onChanged: (val) => _bestCase = val, maxLines: 4,
+                decoration: const InputDecoration(hintText: "If everything goes perfectly...", border: OutlineInputBorder()),
+            ),
+          ],
+        );
+      case 6:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "Is there any other explanation for what's happening? Can you alter your thoughts?",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _alternativeController,
+              onChanged: (val) => setState(() => _alternativeExplanations = val),
+              maxLines: 4,
+              decoration: const InputDecoration(
+                hintText: "Another perspective...",
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        );
+      case 7:
         return Column(
           children: [
             Text(l10n.worstCaseLikelyPrompt, style: const TextStyle(fontWeight: FontWeight.bold)),
@@ -257,12 +315,12 @@ class _WorstCaseFlowPageState extends ConsumerState<WorstCaseFlowPage> {
             ),
           ],
         );
-      case 5:
+      case 8:
         return TextField(
             controller: _realController, onChanged: (val) => _realisticOutcome = val, maxLines: 4,
             decoration: InputDecoration(hintText: l10n.worstCaseRealHint, border: const OutlineInputBorder()),
         );
-      case 6:
+      case 9:
         return Column(
             children: [
                 if (_isGenerating)
@@ -283,7 +341,10 @@ class _WorstCaseFlowPageState extends ConsumerState<WorstCaseFlowPage> {
                 const SizedBox(height: 24),
                 Container(
                     padding: const EdgeInsets.all(16),
-                    color: Colors.white54,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(l10n.worstCaseRecap, style: Theme.of(context).textTheme.titleMedium),
                         Text("• ${l10n.worstCaseRecapReal} $_realisticOutcome"),

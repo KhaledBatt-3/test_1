@@ -123,7 +123,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               controller: _nameController,
               textAlign: TextAlign.center,
               autofocus: true,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Theme.of(context).textTheme.bodyLarge?.color),
               decoration: InputDecoration(
                 hintText: AppLocalizations.of(context)!.onboardingNameHint,
                 border: const UnderlineInputBorder(),
@@ -168,7 +168,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       selected: isSelected,
       onSelected: (val) => setState(() => _vibe = val ? label : ""),
       labelStyle: Theme.of(context).chipTheme.labelStyle?.copyWith(
-        color: isSelected ? Colors.white : AppColors.textPrimary,
+        color: isSelected ? Colors.white : Theme.of(context).textTheme.bodyMedium?.color,
         fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
       ),
       selectedColor: AppColors.primary,

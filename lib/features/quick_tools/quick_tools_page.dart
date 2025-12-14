@@ -254,7 +254,7 @@ class _ThinkingTimerState extends State<ThinkingTimer> {
                 child: CircularProgressIndicator(
                   value: _secondsRemaining / 120,
                   strokeWidth: 12,
-                  backgroundColor: AppColors.border,
+                  backgroundColor: Theme.of(context).dividerColor.withOpacity(0.1),
                   color: AppColors.primary,
                   strokeCap: StrokeCap.round,
                 ),

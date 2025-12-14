@@ -11,17 +11,17 @@ class SessionDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundMiddle,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
+          icon: Icon(Icons.arrow_back, color: Theme.of(context).iconTheme.color),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
           session.prettyType,
-          style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
       ),
@@ -34,7 +34,7 @@ class SessionDetailsPage extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
@@ -64,7 +64,7 @@ class SessionDetailsPage extends StatelessWidget {
                        ),
                        Text(
                          DateFormat('MMMM d, yyyy • h:mm a').format(session.timestamp),
-                         style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7)),
                        ),
                      ],
                    )
@@ -75,7 +75,7 @@ class SessionDetailsPage extends StatelessWidget {
             
             // Suggested Action Section
             if (session.suggestedAction != null && session.suggestedAction!.isNotEmpty) ...[
-              const Text("My Commitment", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: AppColors.textPrimary)),
+              Text("My Commitment", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Theme.of(context).textTheme.titleMedium?.color)),
               const SizedBox(height: 12),
               Container(
                 width: double.infinity,
@@ -117,16 +117,16 @@ class SessionDetailsPage extends StatelessWidget {
             ],
 
             // Details Section
-            const Text("Session Inputs", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: AppColors.textPrimary)),
+            Text("Session Inputs", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Theme.of(context).textTheme.titleMedium?.color)),
             const SizedBox(height: 12),
-            ...session.inputs.entries.map((entry) => _buildDetailItem(entry.key, entry.value)),
+            ...session.inputs.entries.map((entry) => _buildDetailItem(context, entry.key, entry.value)),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildDetailItem(String key, dynamic value) {
+  Widget _buildDetailItem(BuildContext context, String key, dynamic value) {
     String formattedKey = key
         .replaceAllMapped(RegExp(r'([A-Z])'), (match) => ' ${match.group(0)}') // Camel to Spaces
         .split(' ').map((str) => str.isNotEmpty ? '${str[0].toUpperCase()}${str.substring(1)}' : '').join(' '); // Capitalize
@@ -144,26 +144,26 @@ class SessionDetailsPage extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.6),
+        color: Theme.of(context).cardColor.withOpacity(0.6),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white, width: 2),
+        border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1), width: 2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             formattedKey,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: AppColors.textSecondary,
+              color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7),
               letterSpacing: 0.5,
             ),
           ),
           const SizedBox(height: 6),
           Text(
             displayValue,
-            style: const TextStyle(fontSize: 16, color: AppColors.textPrimary, height: 1.4),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.4),
           ),
         ],
       ),

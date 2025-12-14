@@ -4,8 +4,6 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'flow_wizard_layout.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/providers/session_provider.dart';
-import '../../../../core/providers/insights_provider.dart';
-import '../../../../core/models/discovery_insight.dart';
 import '../../../core/utils/confetti_helper.dart';
 import '../services/session_log_service.dart';
 import '../../../core/utils/confetti_helper.dart';
@@ -24,7 +22,16 @@ class DecisionFlowPage extends ConsumerStatefulWidget {
 
 class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
   int _currentStep = 1;
-  final int _totalSteps = 6;
+  final int _totalSteps = 11; // Increased for Wise Mind steps
+
+  // Standard Steps
+  String _headCheck = "";
+  String _alternativeExplanations = "";
+
+  // New Wise Mind Steps
+  String _situationText = "";
+  String _emotionalDecision = "";
+  String _logicalDecision = "";
 
   // Discovery step fields
   String _bodyLocation = "";
@@ -33,7 +40,7 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
   String _binaryChoice = "";
 
   // State Variables
-  String _decisionText = "";
+  String _decisionText = ""; // This now represents the "Wise Decision"
   double _importanceScore = 5.0; // 1-10
   String _fearText = "";
   String _friendAdvice = "";
@@ -47,10 +54,17 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
   final TextEditingController _fearController = TextEditingController();
   final TextEditingController _adviceController = TextEditingController();
   final TextEditingController _actionController = TextEditingController();
+  
+  // New Controllers
+  final TextEditingController _headCheckController = TextEditingController();
+  final TextEditingController _alternativeController = TextEditingController();
+  final TextEditingController _situationController = TextEditingController();
+  final TextEditingController _emotionalController = TextEditingController();
+  final TextEditingController _logicalController = TextEditingController();
 
   void _nextStep() {
     if (_currentStep < _totalSteps) {
-      if (_currentStep == 5) {
+      if (_currentStep == 10) { // Prepare proposal on step 10 (Friend Advice)
         _generateProposals();
       }
       setState(() => _currentStep++);
@@ -114,8 +128,11 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
       data: {
         "emotion": _emotionLabel,
         "sentence": _sentenceCompletion,
-        "decision": _decisionText,
+        "decision": _decisionText, // Wise Decision
         "fear": _fearText,
+        "situation": _situationText,
+        "emotional_mind": _emotionalDecision,
+        "rational_mind": _logicalDecision,
       },
       languageCode: l10n.localeName,
     );
@@ -131,36 +148,30 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
   }
 
   void _finishFlow() {
-    // Save discovery insight
-    final insight = DiscoveryInsight(
-      id: DateTime.now().toString(),
-      flowType: 'decision',
-      timestamp: DateTime.now(),
-      bodyLocation: _bodyLocation,
-      emotion: _emotionLabel,
-      sentenceCompletion: _sentenceCompletion,
-      binaryChoice: _binaryChoice,
-    );
-    ref.read(insightsProvider.notifier).addInsight(insight);
-
     // 1. Log Session
     final entry = SessionEntry(
       timestamp: DateTime.now(),
       type: "decision",
       inputs: {
+        "headCheck": _headCheck,
+        "situation": _situationText,
         "discovery": {
           "bodyLocation": _bodyLocation,
           "emotion": _emotionLabel,
           "sentence": _sentenceCompletion,
           "choice": _binaryChoice,
         },
-        "decisionText": _decisionText,
+        "emotionalDecision": _emotionalDecision,
+        "logicalDecision": _logicalDecision,
+        "decisionText": _decisionText, // Wise Decision
         "importanceScore": _importanceScore,
         "fearText": _fearText,
+        "alternativeExplanations": _alternativeExplanations,
         "friendAdvice": _friendAdvice,
       },
       suggestedAction: _actionController.text,
     );
+    
     ref.read(sessionProvider.notifier).addEntry(entry);
 
     // Award Points
@@ -192,20 +203,29 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
 
   String _getTitle(AppLocalizations l10n) {
     switch (_currentStep) {
-      case 1: return l10n.decisionTitle1;
-      case 2: return l10n.decisionTitle2;
-      case 3: return l10n.decisionTitle3;
-      case 4: return l10n.decisionTitle4;
-      case 5: return l10n.decisionTitle5;
-      default: return l10n.decisionTitle6;
+      case 1: return "Pulse Check"; 
+      case 2: return l10n.decisionSituationTitle; // New: Situation
+      case 3: return l10n.decisionTitle1; // Discovery
+      case 4: return l10n.decisionEmotionalTitle; // New: Emotional
+      case 5: return l10n.decisionLogicalTitle; // New: Logical
+      case 6: return l10n.decisionWiseTitle; // New/Mod: Wise (was Input)
+      case 7: return l10n.decisionTitle3; // Score
+      case 8: return l10n.decisionTitle4; // Fear
+      case 9: return "Perspective Shift"; // Perspective
+      case 10: return l10n.decisionTitle5; // Friend
+      default: return l10n.decisionTitle6; // Summary
     }
   }
 
   bool _isNextEnabled() {
     switch (_currentStep) {
-      case 2: return _decisionText.isNotEmpty;
-      case 4: return _fearText.isNotEmpty;
-      case 5: return _friendAdvice.isNotEmpty;
+      case 1: return _headCheck.isNotEmpty;
+      case 2: return _situationText.isNotEmpty;
+      case 4: return _emotionalDecision.isNotEmpty;
+      case 5: return _logicalDecision.isNotEmpty;
+      case 6: return _decisionText.isNotEmpty;
+      case 8: return _fearText.isNotEmpty;
+      case 10: return _friendAdvice.isNotEmpty;
       default: return true;
     }
   }
@@ -213,6 +233,42 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
   Widget _buildStepContent(AppLocalizations l10n) {
     switch (_currentStep) {
       case 1:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.decisionHeadCheckPrompt,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _headCheckController,
+              onChanged: (val) => setState(() => _headCheck = val),
+              maxLines: 4,
+              decoration: InputDecoration(
+                hintText: l10n.decisionHeadCheckHint,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+          ],
+        );
+      case 2: // Situation
+        return Column(
+          children: [
+             Text(l10n.decisionSituationPrompt, style: const TextStyle(fontSize: 16)),
+             const SizedBox(height: 12),
+             TextField(
+              controller: _situationController,
+              onChanged: (val) => setState(() => _situationText = val),
+              maxLines: 5,
+              decoration: InputDecoration(
+                hintText: l10n.decisionSituationHint,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+          ],
+        );
+      case 3: // Discovery
         return SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -284,16 +340,110 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
             ],
           ),
         );
-      case 2:
+      case 4: // Emotional Decision
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Text(l10n.decisionEmotionalPrompt, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.normal)),
+            const SizedBox(height: 8),
+             Container(
+              padding: const EdgeInsets.all(12),
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.5),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.5)),
+              ),
+              child: Text(
+                l10n.decisionEmotionalExample, 
+                style: TextStyle(
+                  fontSize: 14, 
+                  fontStyle: FontStyle.italic,
+                  color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.8),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _emotionalController,
+              onChanged: (val) => setState(() => _emotionalDecision = val),
+              maxLines: 5,
+              decoration: InputDecoration(
+                hintText: l10n.decisionEmotionalHint,
+                border: const OutlineInputBorder(),
+                prefixIcon: const Icon(LucideIcons.heart),
+              ),
+            ),
+          ],
+        );
+      case 5: // Logical Decision
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.decisionLogicalPrompt, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.normal)),
+            const SizedBox(height: 8),
+             Container(
+              padding: const EdgeInsets.all(12),
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.5),
+                borderRadius: BorderRadius.circular(8),
+                 border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.5)),
+              ),
+              child: Text(
+                l10n.decisionLogicalExample, 
+                style: TextStyle(
+                  fontSize: 14, 
+                  fontStyle: FontStyle.italic,
+                   color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.8),
+                ),
+              ),
+            ),
+             const SizedBox(height: 16),
+            TextField(
+              controller: _logicalController,
+              onChanged: (val) => setState(() => _logicalDecision = val),
+              maxLines: 5,
+              decoration: InputDecoration(
+                hintText: l10n.decisionLogicalHint,
+                border: const OutlineInputBorder(),
+                prefixIcon: const Icon(LucideIcons.brain),
+              ),
+            ),
+          ],
+        );
+      case 6: // Wise Decision (Was Step 3)
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.decisionWisePrompt, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.all(12),
+               width: double.infinity,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.5),
+                borderRadius: BorderRadius.circular(8),
+                 border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.5)),
+              ),
+              child: Text(
+                l10n.decisionWiseExample, 
+                style: TextStyle(
+                  fontSize: 14, 
+                  fontStyle: FontStyle.italic,
+                  color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.8),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
             TextField(
                 controller: _decisionController,
                 onChanged: (val) => setState(() => _decisionText = val),
                 maxLines: 4,
                 decoration: InputDecoration(
-                    hintText: l10n.decisionInputHint,
+                    hintText: l10n.decisionWiseHint,
                     border: const OutlineInputBorder(),
+                    prefixIcon: const Icon(LucideIcons.scale),
                 ),
             ),
             const SizedBox(height: 16),
@@ -304,7 +454,7 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
             ),
           ],
         );
-      case 3:
+      case 7: // Score (Was 4)
         return Column(
           children: [
             Text("${l10n.decisionScore}: ${_importanceScore.round()}", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.primary)),
@@ -375,18 +525,38 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
             ],
           ],
         );
-      case 4:
+      case 8: // Fear (Was 5)
         return TextField(
             controller: _fearController,
             onChanged: (val) => setState(() => _fearText = val),
             maxLines: 4,
             decoration: InputDecoration(hintText: l10n.decisionFearHint, border: const OutlineInputBorder()),
         );
-      case 5:
+      case 9: // Perspective Shift (Was 6)
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "Is there any other explanation for what's happening? Can you alter your thoughts?",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _alternativeController,
+              onChanged: (val) => setState(() => _alternativeExplanations = val),
+              maxLines: 4,
+              decoration: const InputDecoration(
+                hintText: "Maybe it's because...",
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        );
+      case 10: // Friend (Was 7)
          return Column(
              crossAxisAlignment: CrossAxisAlignment.start,
              children: [
-                 Text(l10n.decisionFriendPrompt, style: TextStyle(color: AppColors.textSecondary)),
+                 Text(l10n.decisionFriendPrompt, style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7))),
                  const SizedBox(height: 12),
                  TextField(
                     controller: _adviceController,
@@ -396,16 +566,14 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
                  ),
              ],
          );
-      case 6:
+      case 11: // Summary (Was 8)
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildSummaryRow("Decision", _decisionText),
+            _buildSummaryRow("Situation", _situationText),
+            _buildSummaryRow(l10n.decisionWiseTitle, _decisionText),
             _buildSummaryRow(l10n.decisionScore, "${_importanceScore.round()}/10"),
-            _buildSummaryRow("Fear", _fearText), // Fear is simplified label, keeping generic or add key if strictly needed. 'Fear' key reused? 'Main Fear'? Let's keep mapped to English for now if specific key missing, or use 'whatToAchieve' etc. Wait, I should add 'Fear' key. I missed it.
-            // Actually I want to finish this task. 'Fear' is simple. I can use 'l10n.emotionAfraid' ("Afraid"/"خائف") which is close enough or literal "Fear".
-            // Let's use 'l10n.emotionAfraid' as a label substitute or just "Fear" if acceptable. 
-            // Better: use 'l10n.emotionAfraid' since I have it.
+            _buildSummaryRow("Fear", _fearText),
             const Divider(height: 32),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -417,14 +585,14 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
                    TextButton.icon(
                      onPressed: _generateSuggestion,
                      icon: const Icon(LucideIcons.sparkles, size: 16),
-                     label: Text(l10n.aiSuggest), // Add this key to arbs
+                     label: Text(l10n.aiSuggest),
                    )
               ],
             ),
             const SizedBox(height: 8),
             Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
+                decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(8)),
                 child: TextField(
                     controller: _actionController,
                     maxLines: null,
@@ -439,12 +607,13 @@ class _DecisionFlowPageState extends ConsumerState<DecisionFlowPage> {
   }
   
   Widget _buildSummaryRow(String label, String value) {
+      if (value.isEmpty) return const SizedBox.shrink();
       return Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                  SizedBox(width: 80, child: Text("$label:", style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.textSecondary))),
+                  SizedBox(width: 80, child: Text("$label:", style: TextStyle(fontWeight: FontWeight.w600, color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7)))),
                   Expanded(child: Text(value, style: const TextStyle(fontWeight: FontWeight.w500))),
               ],
           ),

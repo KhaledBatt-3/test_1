@@ -6,8 +6,6 @@ import 'features/chat/flows/flow_wizard_layout.dart';
 import 'features/sos/widgets/breathing_exercise.dart';
 import 'features/sos/widgets/emergency_contacts_sheet.dart';
 import 'core/providers/session_provider.dart';
-import 'core/providers/insights_provider.dart';
-import 'core/models/discovery_insight.dart';
 import 'core/utils/confetti_helper.dart';
 import 'core/theme/app_colors.dart';
 import 'l10n/app_localizations.dart';
@@ -70,18 +68,6 @@ class _SosFlowPageState extends ConsumerState<SosFlowPage> with SingleTickerProv
   }
 
   void _finish() {
-    // Save discovery insight
-    final insight = DiscoveryInsight(
-      id: DateTime.now().toString(),
-      flowType: 'sos',
-      timestamp: DateTime.now(),
-      bodyLocation: _bodySensations,
-      emotion: _emotionLabel,
-      sentenceCompletion: _trigger,
-      intensity: _intensity,
-    );
-    ref.read(insightsProvider.notifier).addInsight(insight);
-    
     // Log SOS Session
     final entry = SessionEntry(
       timestamp: DateTime.now(),
@@ -257,7 +243,9 @@ class _SosFlowPageState extends ConsumerState<SosFlowPage> with SingleTickerProv
         const SizedBox(height: 8),
         Text(
           l10n.sosBreathInstruct,
-          style: const TextStyle(color: Colors.black54, fontSize: 16),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7),
+          ),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 32),
@@ -265,7 +253,10 @@ class _SosFlowPageState extends ConsumerState<SosFlowPage> with SingleTickerProv
         const SizedBox(height: 12),
         Text(
           l10n.sosBreathSub,
-          style: const TextStyle(color: Colors.black45, fontSize: 14),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.5),
+            fontSize: 14,
+          ),
           textAlign: TextAlign.center,
         ),
       ],
@@ -281,7 +272,7 @@ class _SosFlowPageState extends ConsumerState<SosFlowPage> with SingleTickerProv
         const SizedBox(height: 8),
         Text(
           l10n.sosGroundInstruct,
-          style: const TextStyle(fontSize: 16, color: Colors.black87),
+          style: Theme.of(context).textTheme.bodyLarge,
         ),
         const SizedBox(height: 16),
         _buildInputCard(l10n.sosGroundSee, l10n.sosGroundSeeHint, _seeController),
@@ -351,7 +342,11 @@ class _SosFlowPageState extends ConsumerState<SosFlowPage> with SingleTickerProv
           ),
           child: Text(
             l10n.sosAnchorQuote,
-            style: const TextStyle(fontSize: 16, fontStyle: FontStyle.italic, color: Colors.deepPurple),
+            style: TextStyle(
+              fontSize: 16, 
+              fontStyle: FontStyle.italic, 
+              color: Theme.of(context).brightness == Brightness.dark ? AppColors.primaryVariant : Colors.deepPurple
+            ),
             textAlign: TextAlign.center,
           ),
         ),
@@ -391,7 +386,7 @@ class _SosFlowPageState extends ConsumerState<SosFlowPage> with SingleTickerProv
           child: Text(
             text,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: selected ? Colors.white : Colors.black87,
+              color: selected ? Colors.white : Theme.of(context).textTheme.bodyMedium?.color,
               fontWeight: FontWeight.w500,
             ),
           ),

@@ -7,7 +7,9 @@ import '../../features/profile/profile_page.dart';
 import '../../l10n/app_localizations.dart';
 
 class CustomAppBar extends ConsumerWidget {
-  const CustomAppBar({super.key});
+  final String? title;
+  
+  const CustomAppBar({super.key, this.title});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,16 +32,35 @@ class CustomAppBar extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Burger Menu
-          IconButton(
-            icon: Icon(
-              LucideIcons.menu,
-              color: Theme.of(context).textTheme.bodyLarge?.color,
-              size: 28,
+          // Back Button or Burger Menu
+          if (Navigator.canPop(context))
+            IconButton(
+              icon: Icon(
+                LucideIcons.chevronLeft,
+                color: Theme.of(context).textTheme.bodyLarge?.color,
+                size: 28,
+              ),
+              onPressed: () => Navigator.pop(context),
+            )
+          else
+            IconButton(
+              icon: Icon(
+                LucideIcons.menu,
+                color: Theme.of(context).textTheme.bodyLarge?.color,
+                size: 28,
+              ),
+              onPressed: () => Scaffold.of(context).openDrawer(),
             ),
-            onPressed: () => Scaffold.of(context).openDrawer(),
-          ),
 
-          // Points Chip
+          // Points Chip or Title
+          if (title != null)
+             Text(
+                title!,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+             )
+          else
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(

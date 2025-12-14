@@ -1,34 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import '../../../core/models/discovery_insight.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/providers/session_provider.dart';
 import '../../../core/providers/insights_provider.dart';
 
 class InsightsSummary extends StatelessWidget {
-  final List<DiscoveryInsight> insights;
-  final List<SessionEntry> sessions;
+  final InsightsData insights;
 
   const InsightsSummary({
     super.key,
     required this.insights,
-    required this.sessions,
   });
 
   String _getMostCommonEmotion() {
-    return getMostCommonEmotion(insights) ?? 'N/A';
+    return insights.mostCommonEmotion ?? 'N/A';
   }
 
   String _getMostUsedFlow() {
-    if (insights.isEmpty) return 'N/A';
-    final usage = getFlowUsageCount(insights);
-    return usage.entries
-        .reduce((a, b) => a.value > b.value ? a : b)
-        .key
-        .replaceAll('_', ' ')
-        .split(' ')
-        .map((word) => word[0].toUpperCase() + word.substring(1))
-        .join(' ');
+    if (insights.flowCounts.isEmpty) return 'N/A';
+    final usage = insights.flowCounts;
+    final rawType = usage.entries.reduce((a, b) => a.value > b.value ? a : b).key;
+    // Simple formatting
+    return rawType.split('_').map((word) => word[0].toUpperCase() + word.substring(1)).join(' ');
   }
 
   @override
@@ -51,7 +43,7 @@ class InsightsSummary extends StatelessWidget {
                 child: _buildStatCard(
                   context,
                   LucideIcons.activity,
-                  sessions.length.toString(),
+                  insights.totalSessions.toString(),
                   'Total Sessions',
                 ),
               ),
@@ -81,9 +73,9 @@ class InsightsSummary extends StatelessWidget {
               Expanded(
                 child: _buildStatCard(
                   context,
-                  LucideIcons.trendingUp,
-                  '${insights.length}',
-                  'Insights Logged',
+                  LucideIcons.zap,
+                  '${insights.totalSessions * 50}', // Simple calculation for now
+                  'Mind Points',
                 ),
               ),
             ],

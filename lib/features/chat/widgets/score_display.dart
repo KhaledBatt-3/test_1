@@ -11,7 +11,7 @@ class ScoreDisplay extends StatelessWidget {
         Text(
           AppLocalizations.of(context)!.homeScoreTitle,
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: Colors.black.withOpacity(0.6),
+            color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6),
           ),
         ),
         const SizedBox(height: 8),

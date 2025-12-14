@@ -1879,6 +1879,786 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily'**
   String get targetDaily;
+
+  /// No description provided for @heatmapConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistency'**
+  String get heatmapConsistency;
+
+  /// No description provided for @heatmapLast4Weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 4 Weeks'**
+  String get heatmapLast4Weeks;
+
+  /// No description provided for @decisionSituationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s set the stage'**
+  String get decisionSituationTitle;
+
+  /// No description provided for @decisionSituationPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the situation or trigger event.'**
+  String get decisionSituationPrompt;
+
+  /// No description provided for @decisionSituationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., I received a criticizing email...'**
+  String get decisionSituationHint;
+
+  /// No description provided for @decisionEmotionalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional Mind'**
+  String get decisionEmotionalTitle;
+
+  /// No description provided for @decisionEmotionalPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Driven by feelings, wants, and mood.'**
+  String get decisionEmotionalPrompt;
+
+  /// No description provided for @decisionEmotionalExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: \"I want to reply instantly and tell them they are wrong!\"'**
+  String get decisionEmotionalExample;
+
+  /// No description provided for @decisionEmotionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your heart pushing you to do?'**
+  String get decisionEmotionalHint;
+
+  /// No description provided for @decisionLogicalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rational Mind'**
+  String get decisionLogicalTitle;
+
+  /// No description provided for @decisionLogicalPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Driven by facts, logic, and pragmatism.'**
+  String get decisionLogicalPrompt;
+
+  /// No description provided for @decisionLogicalExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: \"If I reply angrily, I might lose my job. I need this income.\"'**
+  String get decisionLogicalExample;
+
+  /// No description provided for @decisionLogicalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What does the cold hard logic say?'**
+  String get decisionLogicalHint;
+
+  /// No description provided for @decisionWiseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wise Mind'**
+  String get decisionWiseTitle;
+
+  /// No description provided for @decisionWisePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance between Head and Heart.'**
+  String get decisionWisePrompt;
+
+  /// No description provided for @decisionWiseExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: \"I will write a draft to vent, sleep on it, and send a professional reply tomorrow.\"'**
+  String get decisionWiseExample;
+
+  /// No description provided for @decisionWiseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the balanced way forward?'**
+  String get decisionWiseHint;
+
+  /// No description provided for @decisionHeadCheckPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s going inside your head right now? And about what?'**
+  String get decisionHeadCheckPrompt;
+
+  /// No description provided for @decisionHeadCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m thinking about...'**
+  String get decisionHeadCheckHint;
+
+  /// No description provided for @safetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Plan'**
+  String get safetyTitle;
+
+  /// No description provided for @safetyWarningSigns.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Warning Signs'**
+  String get safetyWarningSigns;
+
+  /// No description provided for @safetyWarningContent.
+  ///
+  /// In en, this message translates to:
+  /// **'What indicates a crisis may be developing?'**
+  String get safetyWarningContent;
+
+  /// No description provided for @safetyCopingStrategies.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Internal Coping Strategies'**
+  String get safetyCopingStrategies;
+
+  /// No description provided for @safetyCopingContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Things to accept for distraction without contacting others.'**
+  String get safetyCopingContent;
+
+  /// No description provided for @safetySocialSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'3. People & Social Settings'**
+  String get safetySocialSettings;
+
+  /// No description provided for @safetySocialContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Distractions created by being around others.'**
+  String get safetySocialContent;
+
+  /// No description provided for @safetyPeopleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'4. People for Help'**
+  String get safetyPeopleHelp;
+
+  /// No description provided for @safetyPeopleContent.
+  ///
+  /// In en, this message translates to:
+  /// **'People I can ask for help during a crisis.'**
+  String get safetyPeopleContent;
+
+  /// No description provided for @safetyProfessionals.
+  ///
+  /// In en, this message translates to:
+  /// **'5. Professionals / Agencies'**
+  String get safetyProfessionals;
+
+  /// No description provided for @safetyProfessionalsContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional resources available 24/7.'**
+  String get safetyProfessionalsContent;
+
+  /// No description provided for @safetyEnvironment.
+  ///
+  /// In en, this message translates to:
+  /// **'6. Making Environmental Safe'**
+  String get safetyEnvironment;
+
+  /// No description provided for @safetyEnvironmentContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps to remove hazards.'**
+  String get safetyEnvironmentContent;
+
+  /// No description provided for @safetySuggRacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Racing thoughts or inability to focus'**
+  String get safetySuggRacing;
+
+  /// No description provided for @safetySuggAngry.
+  ///
+  /// In en, this message translates to:
+  /// **'Extreme irritability or anger'**
+  String get safetySuggAngry;
+
+  /// No description provided for @safetySuggIsolate.
+  ///
+  /// In en, this message translates to:
+  /// **'Urge to isolate or withdraw'**
+  String get safetySuggIsolate;
+
+  /// No description provided for @safetySuggSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes in sleep or appetite'**
+  String get safetySuggSleep;
+
+  /// No description provided for @safetySuggHopeless.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling hopeless or trapped'**
+  String get safetySuggHopeless;
+
+  /// No description provided for @safetySuggBreathing.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice 4-7-8 breathing'**
+  String get safetySuggBreathing;
+
+  /// No description provided for @safetySuggWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Splash cold water on face (T.I.P skill)'**
+  String get safetySuggWater;
+
+  /// No description provided for @safetySuggMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to calming music or nature sounds'**
+  String get safetySuggMusic;
+
+  /// No description provided for @safetySuggWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Go for a walk or do intense exercise'**
+  String get safetySuggWalk;
+
+  /// No description provided for @safetySuggGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a game (Bubble Pop, Word Search)'**
+  String get safetySuggGame;
+
+  /// No description provided for @safetySuggCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to a coffee shop or park'**
+  String get safetySuggCoffee;
+
+  /// No description provided for @safetySuggLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit a library or bookstore'**
+  String get safetySuggLibrary;
+
+  /// No description provided for @safetySuggFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Call a family member just to chat'**
+  String get safetySuggFamily;
+
+  /// No description provided for @safetySuggPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit in a public place with people'**
+  String get safetySuggPublic;
+
+  /// No description provided for @safetySuggPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner / Spouse'**
+  String get safetySuggPartner;
+
+  /// No description provided for @safetySuggFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Friend'**
+  String get safetySuggFriend;
+
+  /// No description provided for @safetySuggParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent or Sibling'**
+  String get safetySuggParent;
+
+  /// No description provided for @safetySuggColleague.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted Colleague'**
+  String get safetySuggColleague;
+
+  /// No description provided for @safetySuggGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Group Member'**
+  String get safetySuggGroup;
+
+  /// No description provided for @safetySuggTherapist.
+  ///
+  /// In en, this message translates to:
+  /// **'Therapist / Psychiatrist'**
+  String get safetySuggTherapist;
+
+  /// No description provided for @safetySuggER.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Emergency Room'**
+  String get safetySuggER;
+
+  /// No description provided for @safetySuggHotline.
+  ///
+  /// In en, this message translates to:
+  /// **'Crisis Hotline (988)'**
+  String get safetySuggHotline;
+
+  /// No description provided for @safetySuggEMS.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Services (911/999)'**
+  String get safetySuggEMS;
+
+  /// No description provided for @safetySuggSharp.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove sharp objects'**
+  String get safetySuggSharp;
+
+  /// No description provided for @safetySuggMeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock away medications'**
+  String get safetySuggMeds;
+
+  /// No description provided for @safetySuggKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Give car keys to a friend'**
+  String get safetySuggKeys;
+
+  /// No description provided for @safetySuggDrugs.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid alcohol and drugs'**
+  String get safetySuggDrugs;
+
+  /// No description provided for @distressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Distress Management'**
+  String get distressTitle;
+
+  /// No description provided for @distressHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediate Steps for High Distress'**
+  String get distressHeader;
+
+  /// No description provided for @tipSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'T.I.P. Skills'**
+  String get tipSkills;
+
+  /// No description provided for @tipTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get tipTemp;
+
+  /// No description provided for @tipTempContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your body temperature. Splash cold water on your face or hold an ice cube to shock your system into a calmer state.'**
+  String get tipTempContent;
+
+  /// No description provided for @tipExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Intense Exercise'**
+  String get tipExercise;
+
+  /// No description provided for @tipExerciseContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Expel the energy. Do jumping jacks, run in place, or push-ups for 60 seconds to burn off cortisol.'**
+  String get tipExerciseContent;
+
+  /// No description provided for @tipPacedBreath.
+  ///
+  /// In en, this message translates to:
+  /// **'Paced Breathing'**
+  String get tipPacedBreath;
+
+  /// No description provided for @tipPacedBreathContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow it down. Breathe in for 4 seconds, hold for 4, and breathe out for 6 seconds.'**
+  String get tipPacedBreathContent;
+
+  /// No description provided for @selfSoothe.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-Soothe (5 Senses)'**
+  String get selfSoothe;
+
+  /// No description provided for @selfSootheGrounding.
+  ///
+  /// In en, this message translates to:
+  /// **'Grounding'**
+  String get selfSootheGrounding;
+
+  /// No description provided for @selfSootheContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Find 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, and 1 you can taste.'**
+  String get selfSootheContent;
+
+  /// No description provided for @stopSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'The STOP Skill'**
+  String get stopSkill;
+
+  /// No description provided for @stopS.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopS;
+
+  /// No description provided for @stopSDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t react. Freeze. Do not move a muscle.'**
+  String get stopSDesc;
+
+  /// No description provided for @stopT.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a step back'**
+  String get stopT;
+
+  /// No description provided for @stopTDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a deep breath. Detach from the situation.'**
+  String get stopTDesc;
+
+  /// No description provided for @stopO.
+  ///
+  /// In en, this message translates to:
+  /// **'Observe'**
+  String get stopO;
+
+  /// No description provided for @stopODesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice what is going on inside and outside of you.'**
+  String get stopODesc;
+
+  /// No description provided for @stopP.
+  ///
+  /// In en, this message translates to:
+  /// **'Proceed Mindfully'**
+  String get stopP;
+
+  /// No description provided for @stopPDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Act with awareness. Ask: what is effective right now?'**
+  String get stopPDesc;
+
+  /// No description provided for @gameWordSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Word Search'**
+  String get gameWordSearch;
+
+  /// No description provided for @gameBubblePop.
+  ///
+  /// In en, this message translates to:
+  /// **'Bubble Pop'**
+  String get gameBubblePop;
+
+  /// No description provided for @gameMaze.
+  ///
+  /// In en, this message translates to:
+  /// **'Maze'**
+  String get gameMaze;
+
+  /// No description provided for @gameSudoku.
+  ///
+  /// In en, this message translates to:
+  /// **'Sudoku'**
+  String get gameSudoku;
+
+  /// No description provided for @gameIQPuzzle.
+  ///
+  /// In en, this message translates to:
+  /// **'IQ Puzzle'**
+  String get gameIQPuzzle;
+
+  /// No description provided for @gameColoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Zen Coloring'**
+  String get gameColoring;
+
+  /// No description provided for @gamePointsEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} Brain Points 🧠'**
+  String gamePointsEarned(Object points);
+
+  /// No description provided for @gameWonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You Won!'**
+  String get gameWonTitle;
+
+  /// No description provided for @gameWonContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Great job completing the challenge.'**
+  String get gameWonContent;
+
+  /// No description provided for @gameFindAllWords.
+  ///
+  /// In en, this message translates to:
+  /// **'You found all the words.'**
+  String get gameFindAllWords;
+
+  /// No description provided for @gamePoppedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Popped \'em all!'**
+  String get gamePoppedAll;
+
+  /// No description provided for @gameEscaped.
+  ///
+  /// In en, this message translates to:
+  /// **'You Escaped!'**
+  String get gameEscaped;
+
+  /// No description provided for @gameMazeContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Great focus. Take a deep breath.'**
+  String get gameMazeContent;
+
+  /// No description provided for @gameSudokuSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Sudoku Solved!'**
+  String get gameSudokuSolved;
+
+  /// No description provided for @gameSudokuContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Great logic!'**
+  String get gameSudokuContent;
+
+  /// No description provided for @gameBeautifulArt.
+  ///
+  /// In en, this message translates to:
+  /// **'Beautiful art!'**
+  String get gameBeautifulArt;
+
+  /// No description provided for @gameSelectPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the missing piece:'**
+  String get gameSelectPiece;
+
+  /// No description provided for @gameIQPuzzleQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Which piece completes the pattern?'**
+  String get gameIQPuzzleQuestion;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. Try again.'**
+  String get tryAgain;
+
+  /// No description provided for @gameMazeInstruct.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide the dot to the exit.'**
+  String get gameMazeInstruct;
+
+  /// No description provided for @gameFoundWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Found'**
+  String get gameFoundWord;
+
+  /// No description provided for @gameAwesome.
+  ///
+  /// In en, this message translates to:
+  /// **'Awesome'**
+  String get gameAwesome;
+
+  /// No description provided for @chatHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you feeling?'**
+  String get chatHeaderTitle;
+
+  /// No description provided for @chatHeaderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the path that fits your current state.'**
+  String get chatHeaderSubtitle;
+
+  /// No description provided for @optionStuckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stuck on Something'**
+  String get optionStuckTitle;
+
+  /// No description provided for @optionStuckSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Break free from loops and decisions'**
+  String get optionStuckSubtitle;
+
+  /// No description provided for @optionEmotionalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional Regulation'**
+  String get optionEmotionalTitle;
+
+  /// No description provided for @optionEmotionalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm your mind and find balance'**
+  String get optionEmotionalSubtitle;
+
+  /// No description provided for @optionDistressSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediate steps to de-escalate crisis'**
+  String get optionDistressSubtitle;
+
+  /// No description provided for @chatSafetyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Having Active Thoughts?'**
+  String get chatSafetyLink;
+
+  /// No description provided for @activitiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get activitiesTitle;
+
+  /// No description provided for @activitiesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover daily insights and readings.'**
+  String get activitiesSubtitle;
+
+  /// No description provided for @dailyTopicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Topic'**
+  String get dailyTopicTitle;
+
+  /// No description provided for @relaxAndPlayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Relax & Play'**
+  String get relaxAndPlayTitle;
+
+  /// No description provided for @exploreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get exploreTitle;
+
+  /// No description provided for @gameBubblePopDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress Relief'**
+  String get gameBubblePopDesc;
+
+  /// No description provided for @gameFocusDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get gameFocusDesc;
+
+  /// No description provided for @gameMazeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation'**
+  String get gameMazeDesc;
+
+  /// No description provided for @gameSudokuDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Logic'**
+  String get gameSudokuDesc;
+
+  /// No description provided for @gameIQDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get gameIQDesc;
+
+  /// No description provided for @gameColoringDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindful Art'**
+  String get gameColoringDesc;
+
+  /// No description provided for @exploreAnxietyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding Anxiety'**
+  String get exploreAnxietyTitle;
+
+  /// No description provided for @exploreAnxietyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxiety is a natural response to stress. It\'s unique to every individual, but understanding its triggers is the first step to managing it. \n\nThis guide explores common triggers and coping mechanisms.'**
+  String get exploreAnxietyDesc;
+
+  /// No description provided for @exploreSleepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Hygiene 101'**
+  String get exploreSleepTitle;
+
+  /// No description provided for @exploreSleepDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality sleep is the foundation of mental health. Learn about the importance of a consistent schedule, a relaxing bedtime routine, and creating an optimal sleep environment.'**
+  String get exploreSleepDesc;
+
+  /// No description provided for @exploreBreathTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Power of Breath'**
+  String get exploreBreathTitle;
+
+  /// No description provided for @exploreBreathDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your breath is a powerful tool to regulate your nervous system. deep, slow breathing can signal safety to your body and help calm your mind in moments of stress.'**
+  String get exploreBreathDesc;
+
+  /// No description provided for @levelUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level Up!'**
+  String get levelUpTitle;
+
+  /// No description provided for @levelUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are now a {levelName}'**
+  String levelUpBody(Object levelName);
+
+  /// No description provided for @btnAwesome.
+  ///
+  /// In en, this message translates to:
+  /// **'Awesome!'**
+  String get btnAwesome;
 }
 
 class _AppLocalizationsDelegate

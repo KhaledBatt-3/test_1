@@ -922,4 +922,410 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get targetDaily => 'يومي';
+
+  @override
+  String get heatmapConsistency => 'Consistency';
+
+  @override
+  String get heatmapLast4Weeks => 'Last 4 Weeks';
+
+  @override
+  String get decisionSituationTitle => 'لنهيئ المشهد';
+
+  @override
+  String get decisionSituationPrompt => 'صف الموقف أو الحدث المحفز.';
+
+  @override
+  String get decisionSituationHint =>
+      'مثلاً: تلقيت بريداً إلكترونياً ناقداً...';
+
+  @override
+  String get decisionEmotionalTitle => 'العقل العاطفي';
+
+  @override
+  String get decisionEmotionalPrompt => 'تحركه المشاعر، الرغبات، والمزاج.';
+
+  @override
+  String get decisionEmotionalExample =>
+      'مثال: \"أريد الرد فوراً وأخبرهم أنهم مخطئون!\"';
+
+  @override
+  String get decisionEmotionalHint => 'ماذا يدفعك قلبك لفعله؟';
+
+  @override
+  String get decisionLogicalTitle => 'العقل المنطقي';
+
+  @override
+  String get decisionLogicalPrompt => 'تحركه الحقائق، المنطق، والعملية.';
+
+  @override
+  String get decisionLogicalExample =>
+      'مثال: \"إذا رددت بغضب، قد أفقد وظيفتي. أحتاج لهذا الدخل.\"';
+
+  @override
+  String get decisionLogicalHint => 'ماذا يقول المنطق البارد؟';
+
+  @override
+  String get decisionWiseTitle => 'العقل الحكيم';
+
+  @override
+  String get decisionWisePrompt => 'التوازن بين العقل والقلب.';
+
+  @override
+  String get decisionWiseExample =>
+      'مثال: \"سأكتب مسودة للتفريغ، أنام عليها، وأرسل رداً مهنياً غداً.\"';
+
+  @override
+  String get decisionWiseHint => 'ما هو الطريق المتوازن للأمام؟';
+
+  @override
+  String get decisionHeadCheckPrompt => 'ما الذي يدور في رأسك الآن؟ وعن ماذا؟';
+
+  @override
+  String get decisionHeadCheckHint => 'أفكر في...';
+
+  @override
+  String get safetyTitle => 'خطة السلامة';
+
+  @override
+  String get safetyWarningSigns => '١. علامات التحذير';
+
+  @override
+  String get safetyWarningContent => 'ما المؤشرات على أن أزمة تتطور؟';
+
+  @override
+  String get safetyCopingStrategies => '٢. استراتيجيات التأقلم الداخلية';
+
+  @override
+  String get safetyCopingContent =>
+      'أشياء للقيام بها لتشتيت الانتباه دون الاتصال بالآخرين.';
+
+  @override
+  String get safetySocialSettings => '٣. الناس والأماكن الاجتماعية';
+
+  @override
+  String get safetySocialContent => 'مشتتات من خلال التواجد حول الآخرين.';
+
+  @override
+  String get safetyPeopleHelp => '٤. أشخاص للمساعدة';
+
+  @override
+  String get safetyPeopleContent => 'أشخاص يمكنني طلب مساعدتهم في الأزمات.';
+
+  @override
+  String get safetyProfessionals => '٥. مختصون / جهات';
+
+  @override
+  String get safetyProfessionalsContent => 'موارد مهنية متاحة ٢٤/٧.';
+
+  @override
+  String get safetyEnvironment => '٦. جعل البيئة آمنة';
+
+  @override
+  String get safetyEnvironmentContent => 'خطوات لإزالة المخاطر.';
+
+  @override
+  String get safetySuggRacing => 'تسارع الأفكار أو عدم القدرة على التركيز';
+
+  @override
+  String get safetySuggAngry => 'تهيج شديد أو غضب';
+
+  @override
+  String get safetySuggIsolate => 'رغبة في الانعزال أو الانسحاب';
+
+  @override
+  String get safetySuggSleep => 'تغيرات في النوم أو الشهية';
+
+  @override
+  String get safetySuggHopeless => 'شعور باليأس أو الانحصار';
+
+  @override
+  String get safetySuggBreathing => 'ممارسة تنفس ٤-٧-٨';
+
+  @override
+  String get safetySuggWater => 'رش ماء بارد على الوجه (مهارة T.I.P)';
+
+  @override
+  String get safetySuggMusic => 'الاستماع لموسيقى هادئة أو أصوات الطبيعة';
+
+  @override
+  String get safetySuggWalk => 'الذهاب للمشي أو تمرين مكثف';
+
+  @override
+  String get safetySuggGame => 'لعب لعبة (فرقعة الفقاعات، البحث عن كلمات)';
+
+  @override
+  String get safetySuggCoffee => 'الذهاب لمقهى أو حديقة';
+
+  @override
+  String get safetySuggLibrary => 'زيارة مكتبة';
+
+  @override
+  String get safetySuggFamily => 'الاتصال بفرد من العائلة فقط للدردشة';
+
+  @override
+  String get safetySuggPublic => 'الجلوس في مكان عام مع الناس';
+
+  @override
+  String get safetySuggPartner => 'شريك / زوج';
+
+  @override
+  String get safetySuggFriend => 'أفضل صديق';
+
+  @override
+  String get safetySuggParent => 'والد أو أخ';
+
+  @override
+  String get safetySuggColleague => 'زميل موثوق';
+
+  @override
+  String get safetySuggGroup => 'عضو مجموعة دعم';
+
+  @override
+  String get safetySuggTherapist => 'معالج / طبيب نفسي';
+
+  @override
+  String get safetySuggER => 'غرفة طوارئ محلية';
+
+  @override
+  String get safetySuggHotline => 'خط الأزمات (٩٨٨)';
+
+  @override
+  String get safetySuggEMS => 'خدمات الطوارئ (٩١١/٩٩٩)';
+
+  @override
+  String get safetySuggSharp => 'إزالة الأدوات الحادة';
+
+  @override
+  String get safetySuggMeds => 'إغلاق الأدوية';
+
+  @override
+  String get safetySuggKeys => 'إعطاء مفاتيح السيارة لصديق';
+
+  @override
+  String get safetySuggDrugs => 'تجنب الكحول والمخدرات';
+
+  @override
+  String get distressTitle => 'إدارة الكرب';
+
+  @override
+  String get distressHeader => 'خطوات فورية للتوتر الشديد';
+
+  @override
+  String get tipSkills => 'مهارات T.I.P';
+
+  @override
+  String get tipTemp => 'درجة الحرارة';
+
+  @override
+  String get tipTempContent =>
+      'غير درجة حرارة جسمك. رش ماء بارد على وجهك أو امسك مكعب ثلج لصدم نظامك لحالة أهدأ.';
+
+  @override
+  String get tipExercise => 'تمرين مكثف';
+
+  @override
+  String get tipExerciseContent =>
+      'أخرج الطاقة. قم بتمارين القفز، الجري في المكان، أو الضغط لمدة ٦٠ ثانية لحرق الكورتيزول.';
+
+  @override
+  String get tipPacedBreath => 'تنفس منظم';
+
+  @override
+  String get tipPacedBreathContent =>
+      'أبطئ التنفس. شهيق لمدة ٤ ثوان، احبس ٤، وزفير لمدة ٦ ثوان.';
+
+  @override
+  String get selfSoothe => 'تهدئة الذات (الحواس الخمس)';
+
+  @override
+  String get selfSootheGrounding => 'تأريض';
+
+  @override
+  String get selfSootheContent =>
+      'جد ٥ أشياء تراها، ٤ تلمسها، ٣ تسمعها، ٢ تشمها، و١ تتذوقها.';
+
+  @override
+  String get stopSkill => 'مهارة قـف (STOP)';
+
+  @override
+  String get stopS => 'قف';
+
+  @override
+  String get stopSDesc => 'لا تتفاعل. تجمد. لا تحرك عضلة.';
+
+  @override
+  String get stopT => 'تراجع خطوة';
+
+  @override
+  String get stopTDesc => 'خذ نفساً عميقاً. انفصل عن الموقف.';
+
+  @override
+  String get stopO => 'لاحظ';
+
+  @override
+  String get stopODesc => 'لاحظ ما يحدث بداخلك وخارجك.';
+
+  @override
+  String get stopP => 'تقدم بوعي';
+
+  @override
+  String get stopPDesc => 'تصرف بوعي. اسأل: ما هو الفعال الآن؟';
+
+  @override
+  String get gameWordSearch => 'بحث عن كلمات';
+
+  @override
+  String get gameBubblePop => 'فرقعة الفقاعات';
+
+  @override
+  String get gameMaze => 'المتاهة';
+
+  @override
+  String get gameSudoku => 'سودوكو';
+
+  @override
+  String get gameIQPuzzle => 'لغز الذكاء';
+
+  @override
+  String get gameColoring => 'تلوين زين';
+
+  @override
+  String gamePointsEarned(Object points) {
+    return 'حصلت على +$points نقاط دماغ 🧠';
+  }
+
+  @override
+  String get gameWonTitle => 'فزت!';
+
+  @override
+  String get gameWonContent => 'عمل رائع في إكمال التحدي.';
+
+  @override
+  String get gameFindAllWords => 'وجدت كل الكلمات.';
+
+  @override
+  String get gamePoppedAll => 'فرقعتها كلها!';
+
+  @override
+  String get gameEscaped => 'لقد هربت!';
+
+  @override
+  String get gameMazeContent => 'تركيز رائع. خذ نفساً عميقاً.';
+
+  @override
+  String get gameSudokuSolved => 'تم حل السودوكو!';
+
+  @override
+  String get gameSudokuContent => 'منطق رائع!';
+
+  @override
+  String get gameBeautifulArt => 'فن جميل!';
+
+  @override
+  String get gameSelectPiece => 'اختر القطعة المفقودة:';
+
+  @override
+  String get gameIQPuzzleQuestion => 'أي قطعة تكمل النمط؟';
+
+  @override
+  String get tryAgain => 'ليس تماماً. حاول مرة أخرى.';
+
+  @override
+  String get gameMazeInstruct => 'وجه النقطة إلى المخرج.';
+
+  @override
+  String get gameFoundWord => 'وجدت';
+
+  @override
+  String get gameAwesome => 'رائع';
+
+  @override
+  String get chatHeaderTitle => 'كيف تشعر؟';
+
+  @override
+  String get chatHeaderSubtitle => 'اختر المسار الذي يناسب حالتك الحالية.';
+
+  @override
+  String get optionStuckTitle => 'عالق في شيء';
+
+  @override
+  String get optionStuckSubtitle => 'تحرر من الحلقات والقرارات';
+
+  @override
+  String get optionEmotionalTitle => 'التنظيم العاطفي';
+
+  @override
+  String get optionEmotionalSubtitle => 'هدئ عقلك وجد التوازن';
+
+  @override
+  String get optionDistressSubtitle => 'خطوات فورية لتهدئة الأزمة';
+
+  @override
+  String get chatSafetyLink => 'هل لديك أفكار نشطة؟';
+
+  @override
+  String get activitiesTitle => 'أنشطة';
+
+  @override
+  String get activitiesSubtitle => 'اكتشف رؤى وقراءات يومية.';
+
+  @override
+  String get dailyTopicTitle => 'موضوع اليوم';
+
+  @override
+  String get relaxAndPlayTitle => 'استرخِ والعب';
+
+  @override
+  String get exploreTitle => 'استكشف';
+
+  @override
+  String get gameBubblePopDesc => 'تخفيف التوتر';
+
+  @override
+  String get gameFocusDesc => 'تركيز';
+
+  @override
+  String get gameMazeDesc => 'ملاحة';
+
+  @override
+  String get gameSudokuDesc => 'منطق';
+
+  @override
+  String get gameIQDesc => 'نمط';
+
+  @override
+  String get gameColoringDesc => 'فن واعي';
+
+  @override
+  String get exploreAnxietyTitle => 'فهم القلق';
+
+  @override
+  String get exploreAnxietyDesc =>
+      'القلق هو استجابة طبيعية للتوتر. إنه فريد لكل فرد، لكن فهم محفزاته هو الخطوة الأولى لإدارته. \n\nيستكشف هذا الدليل المحفزات الشائعة وآليات التأقلم.';
+
+  @override
+  String get exploreSleepTitle => 'أساسيات نظافة النوم';
+
+  @override
+  String get exploreSleepDesc =>
+      'النوم الجيد هو أساس الصحة العقلية. تعرف على أهمية الجدول الزمني المتسق، وروتين وقت النوم المريح، وخلق بيئة نوم مثالية.';
+
+  @override
+  String get exploreBreathTitle => 'قوة التنفس';
+
+  @override
+  String get exploreBreathDesc =>
+      'أنفاسك أداة قوية لتنظيم جهازك العصبي. التنفس العميق والبطيئ يمكن أن يرسل إشارة أمان لجسدك ويساعد في تهدئة عقلك في لحظات التوتر.';
+
+  @override
+  String get levelUpTitle => 'ارتقيت بالمستوى!';
+
+  @override
+  String levelUpBody(Object levelName) {
+    return 'أصبحت الآن $levelName';
+  }
+
+  @override
+  String get btnAwesome => 'رائع!';
 }

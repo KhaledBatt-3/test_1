@@ -1,45 +1,49 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/discovery_insight.dart';
+import 'session_provider.dart';
 
-// Notifier for managing insights list
-class Insights extends Notifier<List<DiscoveryInsight>> {
-  @override
-  List<DiscoveryInsight> build() {
-    return [];
-  }
+class InsightsData {
+  final Map<String, int> emotionCounts;
+  final Map<String, int> flowCounts;
+  final int totalSessions;
+  final String? mostCommonEmotion;
 
-  void addInsight(DiscoveryInsight insight) {
-    state = [...state, insight];
-  }
+  InsightsData({
+    required this.emotionCounts,
+    required this.flowCounts,
+    required this.totalSessions,
+    this.mostCommonEmotion,
+  });
+
+  bool get isEmpty => totalSessions == 0;
 }
 
-// Provider for insights
-final insightsProvider = NotifierProvider<Insights, List<DiscoveryInsight>>(Insights.new);
-
-// Helper functions for analytics
-Map<String, int> getEmotionFrequency(List<DiscoveryInsight> insights) {
-  final Map<String, int> frequency = {};
-  for (final insight in insights) {
-    if (insight.emotion != null && insight.emotion!.isNotEmpty) {
-      frequency[insight.emotion!] = (frequency[insight.emotion!] ?? 0) + 1;
+final insightsProvider = Provider<InsightsData>((ref) {
+  final sessions = ref.watch(sessionProvider);
+  
+  final Map<String, int> emotionCounts = {};
+  final Map<String, int> flowCounts = {};
+  
+  for (final session in sessions) {
+    // Count Flows
+    final flowType = session.type;
+    flowCounts[flowType] = (flowCounts[flowType] ?? 0) + 1;
+    
+    // Count Emotions (from quick_log or check-ins)
+    if (session.inputs.containsKey('mood')) {
+      final mood = session.inputs['mood'] as String;
+      emotionCounts[mood] = (emotionCounts[mood] ?? 0) + 1;
     }
   }
-  return frequency;
-}
-
-Map<String, int> getFlowUsageCount(List<DiscoveryInsight> insights) {
-  final Map<String, int> usage = {};
-  for (final insight in insights) {
-    usage[insight.flowType] = (usage[insight.flowType] ?? 0) + 1;
-  }
-  return usage;
-}
-
-String? getMostCommonEmotion(List<DiscoveryInsight> insights) {
-  final frequency = getEmotionFrequency(insights);
-  if (frequency.isEmpty) return null;
   
-  return frequency.entries
-      .reduce((a, b) => a.value > b.value ? a : b)
-      .key;
-}
+  String? mostCommon;
+  if (emotionCounts.isNotEmpty) {
+    mostCommon = emotionCounts.entries.reduce((a, b) => a.value > b.value ? a : b).key;
+  }
+  
+  return InsightsData(
+    emotionCounts: emotionCounts,
+    flowCounts: flowCounts,
+    totalSessions: sessions.length,
+    mostCommonEmotion: mostCommon,
+  );
+});

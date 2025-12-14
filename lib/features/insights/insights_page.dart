@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import '../../core/providers/insights_provider.dart';
-import '../../core/providers/session_provider.dart';
-import '../../core/theme/app_colors.dart';
+import '../../../core/providers/insights_provider.dart';
+import '../../../core/theme/app_colors.dart';
 import 'widgets/emotion_chart.dart';
 import 'widgets/flow_usage_chart.dart';
 import 'widgets/insights_summary.dart';
-import '../../l10n/app_localizations.dart';
-import '../../core/widgets/premium_background.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../core/widgets/premium_background.dart';
 
 class InsightsPage extends ConsumerWidget {
   const InsightsPage({super.key});
@@ -16,7 +15,6 @@ class InsightsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final insights = ref.watch(insightsProvider);
-    final sessions = ref.watch(sessionProvider);
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
@@ -75,7 +73,21 @@ class InsightsPage extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    InsightsSummary(insights: insights, sessions: sessions),
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0.0, end: 1.0),
+                      duration: const Duration(milliseconds: 600),
+                      curve: Curves.easeOut,
+                      builder: (context, value, child) {
+                        return Opacity(
+                          opacity: value,
+                          child: Transform.translate(
+                            offset: Offset(0, 20 * (1 - value)),
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: InsightsSummary(insights: insights),
+                    ),
                     const SizedBox(height: 32),
                     
                     Text(
@@ -83,7 +95,21 @@ class InsightsPage extends ConsumerWidget {
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                     const SizedBox(height: 16),
-                    EmotionChart(insights: insights),
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0.0, end: 1.0),
+                      duration: const Duration(milliseconds: 600),
+                      curve: Curves.easeOut,
+                      builder: (context, value, child) {
+                        return Opacity(
+                          opacity: value,
+                          child: Transform.translate(
+                            offset: Offset(0, 20 * (1 - value)),
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: EmotionChart(insights: insights),
+                    ),
                     const SizedBox(height: 32),
                     
                     Text(
@@ -91,7 +117,21 @@ class InsightsPage extends ConsumerWidget {
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                     const SizedBox(height: 16),
-                    FlowUsageChart(insights: insights),
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0.0, end: 1.0),
+                      duration: const Duration(milliseconds: 600),
+                      curve: Curves.easeOut,
+                      builder: (context, value, child) {
+                        return Opacity(
+                          opacity: value,
+                          child: Transform.translate(
+                            offset: Offset(0, 20 * (1 - value)),
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: FlowUsageChart(insights: insights),
+                    ),
                     const SizedBox(height: 100),
                   ],
                 ),

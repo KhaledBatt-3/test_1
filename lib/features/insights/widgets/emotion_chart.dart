@@ -1,20 +1,15 @@
 import 'package:flutter/material.dart';
-import '../../../core/models/discovery_insight.dart';
 import '../../../core/providers/insights_provider.dart';
 import '../../../core/theme/app_colors.dart';
 
 class EmotionChart extends StatelessWidget {
-  final List<DiscoveryInsight> insights;
+  final InsightsData insights;
 
   const EmotionChart({super.key, required this.insights});
 
-  Map<String, int> _getEmotionFrequency() {
-    return getEmotionFrequency(insights);
-  }
-
   @override
   Widget build(BuildContext context) {
-    final frequency = _getEmotionFrequency();
+    final frequency = insights.emotionCounts;
     if (frequency.isEmpty) {
       return Container(
         padding: const EdgeInsets.all(32),

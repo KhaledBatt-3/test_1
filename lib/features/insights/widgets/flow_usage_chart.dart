@@ -1,17 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import '../../../core/models/discovery_insight.dart';
 import '../../../core/providers/insights_provider.dart';
 import '../../../core/theme/app_colors.dart';
 
 class FlowUsageChart extends StatelessWidget {
-  final List<DiscoveryInsight> insights;
+  final InsightsData insights;
 
   const FlowUsageChart({super.key, required this.insights});
-
-  Map<String, int> _getFlowUsage() {
-    return getFlowUsageCount(insights);
-  }
 
   IconData _getFlowIcon(String flowType) {
     switch (flowType) {
@@ -31,16 +26,17 @@ class FlowUsageChart extends StatelessWidget {
   }
 
   String _formatFlowName(String flowType) {
+    // Basic formatting: capitalize first letters and replace underscores
     return flowType
         .replaceAll('_', ' ')
         .split(' ')
-        .map((word) => word[0].toUpperCase() + word.substring(1))
+        .map((word) => word.isNotEmpty ? word[0].toUpperCase() + word.substring(1) : '')
         .join(' ');
   }
 
   @override
   Widget build(BuildContext context) {
-    final usage = _getFlowUsage();
+    final usage = insights.flowCounts;
     if (usage.isEmpty) {
       return Container(
         padding: const EdgeInsets.all(32),

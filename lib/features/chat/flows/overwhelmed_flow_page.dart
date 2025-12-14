@@ -5,9 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers/session_provider.dart';
-import '../../../../core/providers/points_provider.dart';
-import '../../../../core/providers/insights_provider.dart';
-import '../../../../core/models/discovery_insight.dart';
+import '../../../core/providers/points_provider.dart';
 import '../../../core/utils/confetti_helper.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -22,7 +20,11 @@ class OverwhelmedFlowPage extends ConsumerStatefulWidget {
 
 class _OverwhelmedFlowPageState extends ConsumerState<OverwhelmedFlowPage> {
   int _currentStep = 1;
-  final int _totalSteps = 6;
+  final int _totalSteps = 8; // Increased from 6
+  
+  // New Standard Steps
+  String _headCheck = "";
+  String _alternativeExplanations = "";
 
   // Discovery step fields
   String _bodyLocation = "";
@@ -44,17 +46,18 @@ class _OverwhelmedFlowPageState extends ConsumerState<OverwhelmedFlowPage> {
   final TextEditingController _tinyController = TextEditingController();
   final TextEditingController _actionController = TextEditingController();
 
+  final TextEditingController _headCheckController = TextEditingController();
+  final TextEditingController _alternativeController = TextEditingController();
+
   void _nextStep() {
-    if (_currentStep == 2) {
+    if (_currentStep == 3) { // Parsing dump on Step 3 (was 2)
        _items = _brainDump.split('\n').where((s) => s.trim().isNotEmpty).toList();
-       if (_items.isEmpty) return; // Validation
+       // Optional: Add validation if empty
     }
     
     if (_currentStep < _totalSteps) {
-      if (_currentStep == 5) {
-      if (_currentStep == 5) {
+      if (_currentStep == 7) { // Prepare action on step 7 (was 5)
           _actionController.text = AppLocalizations.of(context)!.overwhelmedTinyAction;
-      }
       }
       setState(() => _currentStep++);
     } else {
@@ -69,18 +72,7 @@ class _OverwhelmedFlowPageState extends ConsumerState<OverwhelmedFlowPage> {
   }
 
   void _finishFlow() {
-    // Save discovery insight
-    final insight = DiscoveryInsight(
-      id: DateTime.now().toString(),
-      flowType: 'overwhelmed',
-      timestamp: DateTime.now(),
-      bodyLocation: _bodyLocation,
-      emotion: _emotionLabel,
-      sentenceCompletion: _sentenceCompletion,
-      binaryChoice: _actionOrWorry,
-    );
-    ref.read(insightsProvider.notifier).addInsight(insight);
-    
+    // Log Session
     final entry = SessionEntry(
         timestamp: DateTime.now(),
         type: "overwhelmed",
@@ -95,14 +87,14 @@ class _OverwhelmedFlowPageState extends ConsumerState<OverwhelmedFlowPage> {
           "categorized": _categories,
           "priority": _todayPriority,
           "tiny": _tinyVersion,
+          "headCheck": _headCheck,
+          "alternativeExplanations": _alternativeExplanations,
         },
         suggestedAction: _actionController.text,
     );
     ref.read(sessionProvider.notifier).addEntry(entry);
     ref.read(pointsProvider.notifier).addPoints(50);
     
-    ConfettiHelper.celebrate(context);
-    Navigator.of(context).pop();
     ConfettiHelper.celebrate(context);
     Navigator.of(context).pop();
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("${AppLocalizations.of(context)!.overwhelmedSnack} +50 ${AppLocalizations.of(context)!.points}")));
@@ -147,11 +139,13 @@ class _OverwhelmedFlowPageState extends ConsumerState<OverwhelmedFlowPage> {
 
   String _getTitle(AppLocalizations l10n) {
     switch (_currentStep) {
-      case 1: return l10n.overwhelmedTitle1;
-      case 2: return l10n.overwhelmedTitle2;
-      case 3: return l10n.overwhelmedTitle3;
-      case 4: return l10n.overwhelmedTitle4;
-      case 5: return l10n.overwhelmedTitle5;
+      case 1: return "Pulse Check";
+      case 2: return l10n.overwhelmedTitle1;
+      case 3: return l10n.overwhelmedTitle2;
+      case 4: return l10n.overwhelmedTitle3;
+      case 5: return l10n.overwhelmedTitle4;
+      case 6: return l10n.overwhelmedTitle5;
+      case 7: return "Perspective Shift";
       default: return l10n.overwhelmedTitle6;
     }
   }
@@ -159,6 +153,26 @@ class _OverwhelmedFlowPageState extends ConsumerState<OverwhelmedFlowPage> {
   Widget _buildStepContent(AppLocalizations l10n) {
     switch (_currentStep) {
       case 1:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "What's going inside your head right now? And about what?",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _headCheckController,
+              onChanged: (val) => setState(() => _headCheck = val),
+              maxLines: 4,
+              decoration: const InputDecoration(
+                hintText: "I'm thinking about...",
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        );
+      case 2:
         return SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -179,7 +193,7 @@ class _OverwhelmedFlowPageState extends ConsumerState<OverwhelmedFlowPage> {
                 children: ["Anxious", "Stuck", "Pressured", "Scattered", "Frozen"].map((emotion) {
                   String label = emotion;
                    if (emotion == "Anxious") label = l10n.moodAnxious;
-                   if (emotion == "Stuck") label = l10n.emotionParalyzed; // Reusing or close match
+                   if (emotion == "Stuck") label = l10n.emotionParalyzed; 
                    if (emotion == "Pressured") label = l10n.emotionPressured;
                    if (emotion == "Scattered") label = l10n.emotionConfused; 
                    if (emotion == "Frozen") label = l10n.emotionParalyzed;
@@ -230,14 +244,14 @@ class _OverwhelmedFlowPageState extends ConsumerState<OverwhelmedFlowPage> {
             ],
           ),
         );
-      case 2:
+      case 3:
         return TextField(
             controller: _dumpController,
             onChanged: (val) => _brainDump = val,
             maxLines: 8,
             decoration: InputDecoration(hintText: l10n.overwhelmedDumpHint, border: const OutlineInputBorder()),
         );
-      case 3:
+      case 4:
         return Column(
           children: _items.map((item) => Padding(
             padding: const EdgeInsets.only(bottom: 12),
@@ -257,7 +271,7 @@ class _OverwhelmedFlowPageState extends ConsumerState<OverwhelmedFlowPage> {
             ),
           )).toList(),
         );
-      case 4:
+      case 5:
         final todayItems = _items.where((i) => (_categories[i] ?? "Today") == "Today").toList();
         if (todayItems.isEmpty) return Text(l10n.overwhelmedNoTasks);
         return Column(
@@ -268,7 +282,7 @@ class _OverwhelmedFlowPageState extends ConsumerState<OverwhelmedFlowPage> {
                 onChanged: (val) => setState(() => _todayPriority = val!),
             )).toList(),
         );
-      case 5:
+      case 6:
         return Column(
             children: [
                 Text("Priority: $_todayPriority", style: const TextStyle(fontWeight: FontWeight.bold)),
@@ -279,7 +293,27 @@ class _OverwhelmedFlowPageState extends ConsumerState<OverwhelmedFlowPage> {
                 ),
             ],
         );
-      case 6:
+      case 7:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "Is there any other explanation for what's happening? Can you alter your thoughts?",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _alternativeController,
+              onChanged: (val) => setState(() => _alternativeExplanations = val),
+              maxLines: 4,
+              decoration: const InputDecoration(
+                hintText: "Maybe...",
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        );
+      case 8:
          return Column(
              crossAxisAlignment: CrossAxisAlignment.start,
              children: [

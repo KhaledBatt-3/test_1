@@ -5,8 +5,6 @@ import '../../../../core/theme/app_colors.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/providers/session_provider.dart';
-import '../../../../core/providers/insights_provider.dart';
-import '../../../../core/models/discovery_insight.dart';
 import '../../../core/utils/confetti_helper.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -22,7 +20,11 @@ class LoopingFlowPage extends ConsumerStatefulWidget {
 
 class _LoopingFlowPageState extends ConsumerState<LoopingFlowPage> {
   int _currentStep = 1;
-  final int _totalSteps = 6;
+  final int _totalSteps = 8; // Increased from 6
+
+  // New Standard Steps
+  String _headCheck = "";
+  String _alternativeExplanations = "";
 
   // Discovery step fields
   String _bodyLocation = "";
@@ -50,10 +52,13 @@ class _LoopingFlowPageState extends ConsumerState<LoopingFlowPage> {
   final TextEditingController _kinderController = TextEditingController();
   final TextEditingController _actionController = TextEditingController();
 
+  final TextEditingController _headCheckController = TextEditingController();
+  final TextEditingController _alternativeController = TextEditingController();
+
   void _nextStep() {
     if (_currentStep < _totalSteps) {
-      if (_currentStep == 5) {
-          // Preset action for step 6
+      if (_currentStep == 7) { // Was 5
+          // Preset action for step 8
           _actionController.text = AppLocalizations.of(context)!.loopActionPreset;
       }
       setState(() => _currentStep++);
@@ -69,17 +74,7 @@ class _LoopingFlowPageState extends ConsumerState<LoopingFlowPage> {
   }
 
   void _finishFlow() {
-    // Save discovery insight
-    final insight = DiscoveryInsight(
-      id: DateTime.now().toString(),
-      flowType: 'looping',
-      timestamp: DateTime.now(),
-      bodyLocation: _bodyLocation,
-      emotion: _emotionLabel,
-      sentenceCompletion: _sentenceCompletion,
-      binaryChoice: _binaryChoice,
-    );
-    ref.read(insightsProvider.notifier).addInsight(insight);
+    // Log session
 
     final entry = SessionEntry(
       timestamp: DateTime.now(),
@@ -100,6 +95,9 @@ class _LoopingFlowPageState extends ConsumerState<LoopingFlowPage> {
       },
       suggestedAction: _actionController.text,
     );
+    entry.inputs["headCheck"] = _headCheck;
+    entry.inputs["alternativeExplanations"] = _alternativeExplanations;
+
     ref.read(sessionProvider.notifier).addEntry(entry);
     ref.read(pointsProvider.notifier).addPoints(50);
     
@@ -149,11 +147,13 @@ class _LoopingFlowPageState extends ConsumerState<LoopingFlowPage> {
 
   String _getTitle(AppLocalizations l10n) {
     switch (_currentStep) {
-      case 1: return l10n.loopTitle1;
-      case 2: return l10n.loopTitle2;
-      case 3: return l10n.loopTitle3;
-      case 4: return l10n.loopTitle4;
-      case 5: return l10n.loopTitle5;
+      case 1: return "Pulse Check";
+      case 2: return l10n.loopTitle1;
+      case 3: return l10n.loopTitle2;
+      case 4: return l10n.loopTitle3;
+      case 5: return l10n.loopTitle4;
+      case 6: return l10n.loopTitle5;
+      case 7: return "Perspective Shift";
       default: return l10n.loopTitle6;
     }
   }
@@ -165,6 +165,26 @@ class _LoopingFlowPageState extends ConsumerState<LoopingFlowPage> {
   Widget _buildStepContent(AppLocalizations l10n) {
     switch (_currentStep) {
       case 1:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "What's going inside your head right now? And about what?",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _headCheckController,
+              onChanged: (val) => setState(() => _headCheck = val),
+              maxLines: 4,
+              decoration: const InputDecoration(
+                hintText: "I'm thinking about...",
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        );
+      case 2:
         return SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -236,28 +256,28 @@ class _LoopingFlowPageState extends ConsumerState<LoopingFlowPage> {
             ],
           ),
         );
-      case 2:
+      case 3:
         return TextField(
             controller: _eventController,
             onChanged: (val) => _eventDesc = val,
             maxLines: 4,
             decoration: InputDecoration(hintText: l10n.loopEventHint, border: const OutlineInputBorder()),
         );
-      case 3:
+      case 4:
         return TextField(
             controller: _painController,
             onChanged: (val) => _painfulMoment = val,
             maxLines: 4,
             decoration: InputDecoration(hintText: l10n.loopPainHint, border: const OutlineInputBorder()),
         );
-      case 4:
+      case 5:
         return TextField(
             controller: _storyController,
             onChanged: (val) => _mindStory = val,
             maxLines: 4,
             decoration: InputDecoration(hintText: l10n.loopStoryHint, border: const OutlineInputBorder()),
         );
-      case 5:
+      case 6:
         return Column(
           children: [
             TextField(
@@ -275,7 +295,27 @@ class _LoopingFlowPageState extends ConsumerState<LoopingFlowPage> {
             ),
           ],
         );
-      case 6:
+      case 7:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "Is there any other explanation for what's happening? Can you alter your thoughts?",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _alternativeController,
+              onChanged: (val) => setState(() => _alternativeExplanations = val),
+              maxLines: 4,
+              decoration: const InputDecoration(
+                hintText: "Maybe...",
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        );
+      case 8:
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -305,7 +345,7 @@ class _LoopingFlowPageState extends ConsumerState<LoopingFlowPage> {
             const SizedBox(height: 8),
             Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
+                decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(8)),
                 child: TextField(controller: _actionController, maxLines: null, decoration: const InputDecoration.collapsed(hintText: "")),
             ),
           ],

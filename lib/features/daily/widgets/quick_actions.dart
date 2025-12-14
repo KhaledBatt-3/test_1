@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../log_moment_page.dart';
 import '../calm_reset_page.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../speak/speak_page.dart';
 
 class QuickActions extends StatelessWidget {
   const QuickActions({super.key});
@@ -32,6 +33,16 @@ class QuickActions extends StatelessWidget {
               color: AppColors.secondary,
               backgroundColor: const Color(0xFFF3E5F5),
               onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const CalmResetPage())),
+            ),
+          ),
+            const SizedBox(width: 16),
+          Expanded(
+            child: _QuickActionCard(
+              icon: LucideIcons.mic,
+              label: l10n.voiceJournal,
+              color: const Color(0xFF6B4CA4), // Deep Purple
+              backgroundColor: const Color(0xFFEDE7F6),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const SpeakPage())),
             ),
           ),
         ],

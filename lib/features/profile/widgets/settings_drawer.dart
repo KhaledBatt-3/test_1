@@ -17,7 +17,7 @@ class SettingsDrawer extends ConsumerWidget {
     final currentLocale = ref.watch(languageProvider);
 
     return Drawer(
-      backgroundColor: Colors.white, // Explicitly White as requested
+      backgroundColor: Theme.of(context).canvasColor,
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -119,11 +119,15 @@ class AppTheme {
     final useCairo = locale.languageCode == 'ar';
     final textTheme = useCairo ? GoogleFonts.almaraiTextTheme() : GoogleFonts.outfitTextTheme();
     
-    return textTheme.copyWith(
+    return textTheme.apply(
+      bodyColor: color,
+      displayColor: color,
+    ).copyWith(
       displayLarge: (useCairo ? GoogleFonts.almarai : GoogleFonts.outfit)(fontSize: 56, fontWeight: FontWeight.w800, color: color),
       displayMedium: (useCairo ? GoogleFonts.almarai : GoogleFonts.outfit)(fontSize: 32, fontWeight: FontWeight.bold, color: color),
       headlineLarge: (useCairo ? GoogleFonts.almarai : GoogleFonts.outfit)(fontSize: 24, fontWeight: FontWeight.w600, color: color),
       headlineMedium: (useCairo ? GoogleFonts.almarai : GoogleFonts.outfit)(fontSize: 20, fontWeight: FontWeight.w600, color: color),
+      headlineSmall: (useCairo ? GoogleFonts.almarai : GoogleFonts.outfit)(fontSize: 18, fontWeight: FontWeight.bold, color: color),
       bodyLarge: (useCairo ? GoogleFonts.almarai : GoogleFonts.outfit)(fontSize: 16, fontWeight: FontWeight.normal, color: color),
       bodyMedium: (useCairo ? GoogleFonts.almarai : GoogleFonts.outfit)(fontSize: 14, fontWeight: FontWeight.normal, color: color),
       labelLarge: (useCairo ? GoogleFonts.almarai : GoogleFonts.outfit)(fontSize: 14, fontWeight: FontWeight.w600, color: color),

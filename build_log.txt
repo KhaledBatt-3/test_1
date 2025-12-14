@@ -1,19 +1,218 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 91.0.0 (92.0.0 available)
+  analyzer 8.4.1 (9.0.0 available)
+  characters 1.4.0 (1.4.1 available)
+  image 4.5.4 (4.6.0 available)
+  matcher 0.12.17 (0.12.18 available)
+  material_color_utilities 0.11.1 (0.13.0 available)
+  test 1.26.3 (1.28.0 available)
+  test_api 0.7.7 (0.7.8 available)
+  test_core 0.6.12 (0.6.14 available)
+  watcher 1.1.4 (1.2.0 available)
+Got dependencies!
+10 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
 Running Gradle task 'assembleDebug'...                          
-lib/features/daily/widgets/daily_timeline.dart:16:28: Error: The getter 'sessions' isn't defined for the type 'DailyTimeline'.
- - 'DailyTimeline' is from 'package:test_1/features/daily/widgets/daily_timeline.dart' ('lib/features/daily/widgets/daily_timeline.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'sessions'.
-    final todaysSessions = sessions.where((s) => 
-                           ^^^^^^^^
-lib/features/daily/widgets/daily_timeline.dart:31:13: Error: The getter 'l10n' isn't defined for the type 'DailyTimeline'.
- - 'DailyTimeline' is from 'package:test_1/features/daily/widgets/daily_timeline.dart' ('lib/features/daily/widgets/daily_timeline.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'l10n'.
-            l10n.todaysTimeline,
-            ^^^^
-lib/features/daily/widgets/daily_timeline.dart:39:40: Error: The getter 'l10n' isn't defined for the type 'DailyTimeline'.
- - 'DailyTimeline' is from 'package:test_1/features/daily/widgets/daily_timeline.dart' ('lib/features/daily/widgets/daily_timeline.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'l10n'.
-             _buildEmptyState(context, l10n)
-                                       ^^^^
+"ar": 2 untranslated message(s).
+To see a detailed report, use the untranslated-messages-file 
+option in the l10n.yaml file:
+untranslated-messages-file: desiredFileName.txt
+<other option>: <other selection> 
+
+
+This will generate a JSON format file containing all messages that 
+need to be translated.
+lib/features/chat/flows/decision_flow_page.dart:308:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/decision_flow_page.dart:307:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/decision_flow_page.dart:308:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/decision_flow_page.dart:329:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/decision_flow_page.dart:328:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/decision_flow_page.dart:329:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/decision_flow_page.dart:401:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/decision_flow_page.dart:400:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/decision_flow_page.dart:401:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/decision_flow_page.dart:409:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/decision_flow_page.dart:408:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/decision_flow_page.dart:409:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/decision_flow_page.dart:444:14: Error: Expected an identifier, but got ']'.
+Try inserting an identifier before ']'.
+             ],
+             ^
+lib/features/chat/flows/decision_flow_page.dart:443:11: Error: Expected ';' after this.
+         );
+          ^
+lib/features/chat/flows/decision_flow_page.dart:444:14: Error: Unexpected token ']'.
+             ],
+             ^
+lib/features/chat/flows/decision_flow_page.dart:444:15: Error: Expected an identifier, but got ','.
+Try inserting an identifier before ','.
+             ],
+              ^
+lib/features/chat/flows/decision_flow_page.dart:444:14: Error: Expected ';' after this.
+             ],
+             ^
+lib/features/chat/flows/decision_flow_page.dart:444:15: Error: Unexpected token ','.
+             ],
+              ^
+lib/features/chat/flows/decision_flow_page.dart:445:10: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+         );
+         ^
+lib/features/chat/flows/decision_flow_page.dart:444:15: Error: Expected ';' after this.
+             ],
+              ^
+lib/features/chat/flows/decision_flow_page.dart:445:10: Error: Unexpected token ')'.
+         );
+         ^
+lib/features/chat/flows/looping_flow_page.dart:259:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/looping_flow_page.dart:258:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/looping_flow_page.dart:259:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/looping_flow_page.dart:267:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/looping_flow_page.dart:266:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/looping_flow_page.dart:267:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/looping_flow_page.dart:275:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/looping_flow_page.dart:274:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/looping_flow_page.dart:275:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/looping_flow_page.dart:283:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/looping_flow_page.dart:282:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/looping_flow_page.dart:283:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/looping_flow_page.dart:302:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/looping_flow_page.dart:301:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/looping_flow_page.dart:302:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/worst_case_flow_page.dart:261:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/worst_case_flow_page.dart:260:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/worst_case_flow_page.dart:261:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/worst_case_flow_page.dart:267:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/worst_case_flow_page.dart:266:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/worst_case_flow_page.dart:267:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/worst_case_flow_page.dart:273:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/worst_case_flow_page.dart:272:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/worst_case_flow_page.dart:273:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/worst_case_flow_page.dart:321:11: Error: Expected an identifier, but got ']'.
+Try inserting an identifier before ']'.
+          ],
+          ^
+lib/features/chat/flows/worst_case_flow_page.dart:320:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/worst_case_flow_page.dart:321:11: Error: Unexpected token ']'.
+          ],
+          ^
+lib/features/chat/flows/worst_case_flow_page.dart:321:12: Error: Expected an identifier, but got ','.
+Try inserting an identifier before ','.
+          ],
+           ^
+lib/features/chat/flows/worst_case_flow_page.dart:321:11: Error: Expected ';' after this.
+          ],
+          ^
+lib/features/chat/flows/worst_case_flow_page.dart:321:12: Error: Unexpected token ','.
+          ],
+           ^
+lib/features/chat/flows/worst_case_flow_page.dart:322:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/worst_case_flow_page.dart:321:12: Error: Expected ';' after this.
+          ],
+           ^
+lib/features/chat/flows/worst_case_flow_page.dart:322:9: Error: Unexpected token ')'.
+        );
+        ^
+lib/features/chat/flows/worst_case_flow_page.dart:328:9: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+        );
+        ^
+lib/features/chat/flows/worst_case_flow_page.dart:327:10: Error: Expected ';' after this.
+        );
+         ^
+lib/features/chat/flows/worst_case_flow_page.dart:328:9: Error: Unexpected token ')'.
+        );
+        ^
 Target kernel_snapshot_program failed: Exception
 
 
@@ -29,6 +228,6 @@ Execution failed for task ':app:compileFlutterBuildDebug'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 13s
-Running Gradle task 'assembleDebug'...                             13.4s
+BUILD FAILED in 10s
+Running Gradle task 'assembleDebug'...                             10.8s
 Gradle task assembleDebug failed with exit code 1

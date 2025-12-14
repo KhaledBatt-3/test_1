@@ -8,6 +8,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/providers/session_provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../../../core/widgets/custom_app_bar.dart';
+import '../../../../core/widgets/premium_background.dart';
 
 class SpeakPage extends ConsumerStatefulWidget {
   const SpeakPage({super.key});
@@ -159,10 +160,14 @@ class _SpeakPageState extends ConsumerState<SpeakPage> with SingleTickerProvider
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    return PremiumBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
           const CustomAppBar(),
           
           Padding(
@@ -383,6 +388,9 @@ class _SpeakPageState extends ConsumerState<SpeakPage> with SingleTickerProvider
             ),
           ),
         ],
+      ),
+          ),
+        ),
       ),
     );
   }

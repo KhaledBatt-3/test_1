@@ -7,7 +7,7 @@ import 'core/utils/confetti_helper.dart';
 import 'features/chat/chat_page.dart';
 import 'features/daily/daily_page.dart';
 import 'features/goals/goals_page.dart';
-import 'features/speak/speak_page.dart';
+import 'features/activities/activities_page.dart';
 import 'core/widgets/premium_background.dart';
 
 import 'l10n/app_localizations.dart';
@@ -28,7 +28,7 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
     ChatPage(),   // Now first
     DailyPage(),
     GoalsPage(),
-    SpeakPage(),
+    ActivitiesPage(),
   ];
 
   @override
@@ -40,7 +40,7 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
       }
     });
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    // final isDark = Theme.of(context).brightness == Brightness.dark; // Unused
     final l10n = AppLocalizations.of(context)!;
 
     return PremiumBackground(
@@ -67,12 +67,13 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
               ],
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              // mainAxisAlignment: MainAxisAlignment.spaceEvenly, // Removed as children are now Expanded
+
               children: [
                 _buildNavItem(0, LucideIcons.home, l10n.home), // Was Chat
                 _buildNavItem(1, LucideIcons.clipboardList, l10n.daily),
                 _buildNavItem(2, LucideIcons.target, l10n.goals),
-                _buildNavItem(3, LucideIcons.mic, l10n.speak),
+                _buildNavItem(3, LucideIcons.bookOpen, l10n.activitiesTitle),
               ],
             ),
           ),
@@ -123,7 +124,7 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
               Text(newLevel.icon, style: const TextStyle(fontSize: 64)),
               const SizedBox(height: 16),
               Text(
-                "Level Up!",
+                l10n.levelUpTitle,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppColors.primary,
@@ -131,7 +132,7 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
               ),
               const SizedBox(height: 8),
               Text(
-                "You are now a $levelName",
+                l10n.levelUpBody(levelName),
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
@@ -144,7 +145,7 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
                   padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
-                child: const Text("Awesome!"),
+                child: Text(l10n.btnAwesome),
               ),
             ],
           ),
@@ -155,26 +156,29 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
 
   Widget _buildNavItem(int index, IconData icon, String label) {
     final isSelected = _currentIndex == index;
-    return GestureDetector(
-      onTap: () => setState(() => _currentIndex = index),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            icon,
-            color: isSelected ? AppColors.primary : Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5),
-            size: 24,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(
+    return Expanded(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => setState(() => _currentIndex = index),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              icon,
               color: isSelected ? AppColors.primary : Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5),
-              fontSize: 12,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+              size: 24,
             ),
-          ),
-        ],
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                color: isSelected ? AppColors.primary : Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5),
+                fontSize: 12,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
